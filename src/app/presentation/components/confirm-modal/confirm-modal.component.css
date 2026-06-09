@@ -1,0 +1,75 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1rem;
+}
+
+.modal {
+  background: #FFFFFF;
+  border-radius: 14px;
+  width: max-content;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal__body {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  padding: 48px 48px 0;
+}
+
+.modal__message {
+  color: #1A1A1A;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding-bottom: 2rem;
+  text-align: left;
+}
+
+.modal__product-name {
+  display: block;
+}
+
+.modal__divider {
+  height: 1px;
+  background: #F2F2F2;
+  margin: 0;
+}
+
+.modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 20px 48px;
+}
+
+.modal__btn--cancel {
+  background: #ECEEF4;
+  color: #1F2F66;
+}
+
+.modal__btn--confirm {
+  background: var(--color-secondary);
+  color: #1F2F66;
+}
+
+.modal--shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}

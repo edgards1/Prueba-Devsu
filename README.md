@@ -1,59 +1,92 @@
-# PruebaAngularDevsu
+# Prueba Angular Devsu - Productos Financieros
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+Aplicación Angular 21 para CRUD con Clean Architecture, principios SOLID, señales reactivas y CSS puro.
 
-## Development server
+## Requisitos
 
-To start a local development server, run:
+- Node.js 20+
+- Angular CLI 21 (`npm install -g @angular/cli@21`)
+- Backend API corriendo en `http://localhost:3002`
+
+## Instalación
+
+```bash
+npm install
+```
+
+## Servidor de desarrollo
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Navegar a `http://localhost:4200/`. La aplicación se recarga automáticamente al modificar archivos fuente.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Build
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Los artefactos de build se generan en `dist/`.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Ejecutar pruebas unitarias
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+Ejecuta las pruebas con Vitest en modo watch.
 
-For end-to-end (e2e) testing, run:
+## Cobertura de código
 
 ```bash
-ng e2e
+ng test --coverage --coverage-reporters html --coverage-reporters text
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Abre el reporte HTML en: `coverage/Prueba-Angular-Devsu/index.html`
 
-## Additional Resources
+## Endpoints de la API
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```typescript
+BASE_URL: 'http://localhost:3002/bp'
+```
+
+### Endpoints disponibles
+
+| Método | Endpoint | Descripción |
+|---|---|---|
+| GET | `/bp/products` | Obtener todos los productos |
+| GET | `/bp/products/verification/:id` | Verificar si un ID existe |
+| GET | `/bp/products/:id` | Obtener producto por ID |
+| POST | `/bp/products` | Crear nuevo producto |
+| PUT | `/bp/products/:id` | Actualizar producto |
+| DELETE | `/bp/products/:id` | Eliminar producto |
+
+## Estructura del proyecto
+
+```
+src/app/
+├── domain/              # Entidades, interfaces repositorio, casos de uso
+├── data/                # DataSources (HTTP), mappers, repositorio concreto
+├── core/                # DI tokens, interceptors HTTP, servicios utilitarios
+├── presentation/        # Páginas, componentes, servicios de UI
+│   ├── pages/           # product-list, product-form
+│   ├── components/      # header, search-bar, product-card, dropdown-menu,
+│   │                    # confirm-modal, pagination, skeleton, error-message
+│   └── services/        # ProductService
+└── shared/              # Validators, constantes
+```
+
+## Funcionalidades
+
+- **Listado** de productos financieros desde la API
+- **Búsqueda** con debounce de 300ms
+- **Paginación** con selector de tamaño (5, 10, 20)
+- **Agregar** producto con validaciones (ID 3-10 único, nombre 5-100, descripción 10-200, fechas)
+- **Editar** producto con menú contextual dropdown (ID deshabilitado)
+- **Eliminar** producto con modal de confirmación
+- **Skeletons** durante la carga
+- **Mensajes de error** visuales por campo
+- **Notificaciones** toast para éxito/error
+- **Responsive design**
